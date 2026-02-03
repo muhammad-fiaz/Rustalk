@@ -23,12 +23,9 @@ out/
 *.js.map
 
 # Environment variables
-.env
-.env.local
 .env.*.local
 
 # IDE
-.vscode/
 .idea/
 *.iml
 *.swp
@@ -70,3 +67,4 @@ coverage/
 
 # Output of packaging
 *.tgz
+config.bat
