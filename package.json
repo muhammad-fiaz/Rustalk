@@ -23,11 +23,11 @@
     "CONTRIBUTING.md"
   ],
   "scripts": {
-    "build": "npm run build:ts && npm run build:rust",
-    "build:ts": "tsc",
-    "build:rust": "cargo build --release --workspace",
-    "dev": "bun run --watch src/index.ts",
-    "start": "npx tsx bin/rustalk.ts",
+    "build": "node init && npm run build:ts && npm run build:rust",
+    "build:ts": "node init && tsc",
+    "build:rust": "node init && cargo build --release --workspace",
+    "dev": "node init && bun run --watch src/index.ts",
+    "start": "node init && npx tsx bin/rustalk.ts",
     "cli": "bun run src/index.ts",
     "test": "bun test tests/**/*.test.ts",
     "test:rust": "cargo test --workspace",
@@ -57,7 +57,9 @@
     "@napi-rs/cli": "^2.18.0",
     "chalk": "^5.3.0",
     "commander": "^11.1.0",
+    "dotenv": "^8.2.0",
     "inquirer": "^9.2.12",
+    "node-fetch": "^3.3.2",
     "tsx": "^4.0.0"
   },
   "devDependencies": {
