@@ -1,144 +1,76 @@
-# Rustalk 🦀💬
+# Rustalk
 
-**Modular P2P Communication Platform** - Secure terminal chat with end-to-end encryption
+**Modular P2P Communication Platform**
 
-Rustalk is a secure, peer-to-peer terminal chat application built with a modular architecture featuring three main components:
+> [!WARNING]
+> This project is in an early experimental stage. Features and APIs may change without notice. Use with caution.
 
-- 🌐 **`reach`**: Core P2P networking library with end-to-end encryption
-- ⚡ **`rus`**: CLI operations and user management interface  
-- 🚀 **`rustalk`**: Binary installer and starter with npm integration
+Rustalk is a peer-to-peer terminal chat application built with Rust, featuring end-to-end encryption and a modular architecture.
+
+## Components
+
+- **reach**: Core P2P networking library.
+- **rus**: CLI operations and user management.
+- **rustalk**: Main application and installer.
 
 ## Features
 
-- 🔐 **End-to-End Encryption**: All messages are encrypted using industry-standard cryptography
-- 🌐 **Peer-to-Peer**: Direct communication between users without central servers
-- 🚀 **Cross-Platform**: Works on Windows, macOS, and Linux
-- 💻 **Terminal Interface**: Beautiful TUI built with Ratatui
-- 🔑 **Identity Management**: Secure key generation and management
-- 📡 **Network Discovery**: Automatic peer detection and connection
-- ⚡ **High Performance**: Built with Rust for maximum speed and safety
-- 📦 **Modular Design**: Each component can be used independently
+- End-to-end encryption
+- Peer-to-peer communication
+- Cross-platform support
+- Terminal user interface powered by Ratatui
+- Identity and key management
+- Automatic peer discovery
+- Modular architecture
 
-## 🚀 Installation & Usage
+## Installation
 
-## 🚀 Installation & Quick Start
+### Cargo
 
-### Installation
-
-Choose your preferred installation method:
-
-#### 📦 NPM (Recommended)
-```bash
-npm install -g rustalk
-```
-
-#### 🦀 Cargo (Rust Native)  
 ```bash
 cargo install rustalk
+````
+
+## **Quick Start**
+
+```
+rustalk setup
+rustalk chat
+rustalk connect <ip:port>
 ```
 
-### Quick Start
+## **Commands**
 
-```bash
-# Install system-wide and add to PATH
-rustalk install
-
-# Quick start (auto-setup if needed)
-rustalk start
-
-# Or use direct CLI operations
-rus setup          # Setup user credentials
-rus chat           # Start chat session
-rus connect <peer> # Connect to peer
+```
+rustalk setup              # Configure identity
+rustalk chat               # Start a chat session
+rustalk connect <ip:port>  # Connect to a peer
+rustalk info               # Display user information
 ```
 
-### From Source
+## **Development**
 
-```bash
-git clone https://github.com/muhammad-fiaz/rustalk.git
-cd rustalk-workflow
-bun install
-bun run build
 ```
-
-## 💻 Development
-- **bin/rustalk.ts** - Main TypeScript CLI interface
-- **packages/reach/** - Core P2P networking library (Rust)
-- **packages/rus/** - Direct CLI operations (Rust)
-- **rustalk/** - Advanced application (Rust)
-
-### Local Development
-```bash
-# Clone and setup
 git clone https://github.com/muhammad-fiaz/rustalk.git
 cd rustalk
-npm install
-
-# Build Rust components
 cargo build --release --workspace
-
-# Run directly with TypeScript
-npx tsx bin/rustalk.ts setup
-npx tsx bin/rustalk.ts chat
 ```
 
-### Commands
+## **Project Structure**
 
-#### Basic Commands (TypeScript Interface)
-```bash
-# Setup your identity
-rustalk setup
+- `packages/reach/` - Core networking library
+- `packages/rus/` - CLI operations
+- `rustalk/` - Main application
 
-# Start P2P chat
-rustalk chat
+## **Configuration**
 
-# Connect to a peer directly
-rustalk connect <ip:port>
+User configuration is stored in `~/.rustalk/`.
 
-# Show user information
-rustalk info
+## **License**
 
-### Usage Examples
+Licensed under the Apache License 2.0. See LICENSE for details.
 
-```bash
-# System Management
-rustalk install           # Install system-wide
-rustalk start             # Quick start
-rustalk start --port 6000 # Custom port
+## **Contributing**
 
-# Direct CLI Operations (via rus)
-rustalk run setup         # Setup credentials
-rustalk run chat          # Start chat
-rustalk run users list    # List users
-rustalk run connect <ip:port>
-```
+See [CONTRIBUTING.md](https://CONTRIBUTING.md?utm_source=chatgpt.com) for contribution guidelines.
 
-### Direct CLI Usage
-```bash
-# Use rus directly for all operations
-rus setup                 # Initial setup
-rus chat --port 5000     # Start chat session
-rus connect <address>    # Connect to peer
-rus users list           # User management
-rus info                 # Show user info
-```
-
-### Package Information
-
-Each package includes:
-- **Individual README.md** with package-specific documentation
-- **Apache 2.0 LICENSE** file
-- **Modular architecture** allowing independent usage
-
-**Configuration**: 
-- User data stored in `~/.rustalk/config.json`
-- Multi-user support with `~/.rustalk/users.json`
-- Cross-platform compatibility (Windows, macOS, Linux)
-
-## License
-
-Licensed under Apache 2.0. For more details, see the [LICENSE](LICENSE) file.
-
-## Contributing
-
-Please see [CONTRIBUTING.md](CONTRIBUTING.md) for detailed information about contributing to this project.
